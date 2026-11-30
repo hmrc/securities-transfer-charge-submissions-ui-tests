@@ -20,7 +20,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionConfirmationPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.*
 import uk.gov.hmrc.ui.pages.Sh03.SharePurchase.ToPlaceIntoTreasury
 import uk.gov.hmrc.ui.pages.Sh03.*
@@ -41,13 +41,12 @@ class S7SH03BusinessSpec
   Feature("SH03 Business Journeys") {
     Scenario("Submission of a user as a Business", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues()
@@ -69,13 +68,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - No Treasury shares") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues(CompanyDetails.No)
@@ -93,13 +91,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - To place into treasury") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs("agent")
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues()
@@ -121,13 +118,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - No PLC") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues(CompanyDetails.No)
@@ -145,13 +141,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - Receiver") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues()
@@ -173,13 +168,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - Receiver manager") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues(CompanyDetails.No)
@@ -197,13 +191,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - CIC Manager") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues()
@@ -225,13 +218,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - UKSocietas") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues(CompanyDetails.No)
@@ -249,13 +241,12 @@ class S7SH03BusinessSpec
 
     Scenario("Submission of a user as a Business - Not Provided") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
       BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
-      AddAReference.enterValue()
 
       And("User selects and enters transfer details")
       CompanyDetails.enterValues()
@@ -273,5 +264,18 @@ class S7SH03BusinessSpec
       Then("User verifies check your answers for details entered")
       YouCannotSubmitThisForm.verify(CannotSubmitForm)
     }
+  }
+
+  Scenario("Submission of a user as a Business draft") {
+    Given("User enters login using the Authority Wizard page")
+    AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+
+    When("User navigates to SH03 start page")
+    SubmissionsDashboardPage.createNewSh03()
+    BeforeYouStart.clickOnContinue()
+    AboutYourSecuritiesTransfersPage.selectOneOrMore()
+
+    SubmissionsDashboardPage.ClickOnDrafts()
+    viewDrafts()
   }
 }

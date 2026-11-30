@@ -14,31 +14,27 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages.Single
+package uk.gov.hmrc.ui.pages.Common
 
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
+import uk.gov.hmrc.ui.util.TestDataConstants.serviceName1
 
-object SubmissionsDashboardPage extends BasePage {
+object SubmissionsRecentPage extends BasePage {
 
-  override def pageUrl: String = "/securities-transfer-charge/dashboard"
+  override def pageUrl: String = "/securities-transfer-charge/submissions#recent-submissions"
 
+  // placeholder yet to finalize the title
   val pageTitles: Seq[String] = Seq(
-    "Dashboard" + serviceName
+    "Submissions" + serviceName1
   )
 
-  def createNewSubmissionInd(): Unit = {
+  def verifyDues(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
-    continueStfInd()
+    continue()
   }
 
-  def createNewSubmissionOrgAndAgent(): Unit = {
+  def ClickOnRecentSubmissions(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
-    continueStfOrgAndAgent()
-  }
-
-  def createNewSh03(): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
-    continueSho3()
+    viewRecentSubmissions()
   }
 }

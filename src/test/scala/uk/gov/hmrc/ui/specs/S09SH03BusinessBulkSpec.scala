@@ -23,12 +23,12 @@ import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
 import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, SubmissionsDashboardPage, SubmissionsDraftsPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.{NotProvided, UKSocietas}
 import uk.gov.hmrc.ui.pages.Sh03.{BeforeYouStart, CompanyDetails, RolePurchasingCompany, YouCannotSubmitThisForm}
-import uk.gov.hmrc.ui.pages.Single.{CheckYourAnswersPage, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
-import uk.gov.hmrc.ui.util.TestDataConstants.{CannotSubmitForm, affinityOrganisation, sh03}
+import uk.gov.hmrc.ui.util.TestDataConstants.{CannotSubmitForm, affinityOrganisation, enrolmentsIdentifierValue, sh03}
 
 class S09SH03BusinessBulkSpec
     extends AnyFeatureSpec
@@ -44,7 +44,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Organisation - one valid row", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -65,7 +65,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Organisation - UKSocietas") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -86,7 +86,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Organisation - Not Provided") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -107,7 +107,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - less than 25 errors or fewer") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -127,7 +127,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - more than 25 errors") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -147,7 +147,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - wrong file format", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -167,7 +167,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Empty File") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -187,7 +187,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Empty Row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -207,7 +207,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Password protected file", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -227,7 +227,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Error Template file") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -247,7 +247,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Too Many rows") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -265,5 +265,17 @@ class S09SH03BusinessBulkSpec
       BulkErrorRowsPage.verifyError()
     }
 
+    Scenario("Bulk SH03 of a user as an Organisation draft - one valid row") {
+      Given("User enters login using the Authority Wizard page")
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+
+      When("User navigates to Submissions start page")
+      SubmissionsDashboardPage.createNewSh03()
+      BeforeYouStart.clickOnContinue()
+      AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
+      CompanyDetails.enterValuesAndClickSaveAndReturnToDashboard(CompanyDetails.Yes, false)
+      SubmissionsDashboardPage.ClickOnDrafts()
+      SubmissionsDraftsPage.viewDrafts()
+    }
   }
 }

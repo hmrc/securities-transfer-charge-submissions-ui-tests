@@ -35,4 +35,11 @@ object AddAReference extends BasePage {
     input(Locators.txtValue, generateRandomString(10))
     continue()
   }
+
+  def clickSaveAndReturnToDashboard(): Unit = {
+    verifyPageTitleIsOneOf(pageTitles)
+    input(Locators.txtValue, generateRandomString(10))
+    saveAndReturnToDashboard()
+  }
+
 }

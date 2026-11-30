@@ -21,7 +21,7 @@ import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, SubmissionConfirmationPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage}
 import uk.gov.hmrc.ui.pages.Single.SecuritiesTypePage.{No, Yes}
 import uk.gov.hmrc.ui.pages.Single.TaxRatePage.{HalfRate, OneAndHalfRate}
 import uk.gov.hmrc.ui.pages.Single.*
@@ -42,7 +42,7 @@ class S2SubmissionsOrganisationSpec
   Feature("STC Organisation Journeys") {
     Scenario("Submission of a user as an Organisation", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -75,7 +75,7 @@ class S2SubmissionsOrganisationSpec
       "Submission of a user as an Organisation - Edit and update buyer's & seller's address to another UK address"
     ) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -110,7 +110,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation - Edit and update buyer's & seller's address to non UK address") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -143,7 +143,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -174,7 +174,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with no relief option") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -204,7 +204,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with other securities type") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -237,7 +237,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with other securities type for non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation)
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()

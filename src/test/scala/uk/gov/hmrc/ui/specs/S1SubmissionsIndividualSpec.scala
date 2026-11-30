@@ -21,7 +21,8 @@ import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, SubmissionConfirmationPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsDraftsPage, SubmissionsRecentPage, SubmissionsViewPage}
+import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.viewDrafts
 import uk.gov.hmrc.ui.pages.Single.*
 import uk.gov.hmrc.ui.pages.Single.SecuritiesTypePage.{No, Yes}
 import uk.gov.hmrc.ui.pages.Single.TaxRatePage.{HalfRate, OneAndHalfRate}
@@ -41,9 +42,9 @@ class S1SubmissionsIndividualSpec
 
   Feature("STC Individual Journeys") {
 
-    Scenario("Submission of a user as an Individual", Smoke) {
+    Scenario("Submission of a user as an Individual") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -79,7 +80,7 @@ class S1SubmissionsIndividualSpec
       "Submission of a user as an Individual - Edit and update buyer's & seller's address to another UK address"
     ) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -114,7 +115,7 @@ class S1SubmissionsIndividualSpec
 
     Scenario("Submission of a user as an Individual - Edit and update buyer's & seller's address to non UK address") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -147,7 +148,7 @@ class S1SubmissionsIndividualSpec
 
     Scenario("Submission of a user as an Individual with non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -178,7 +179,7 @@ class S1SubmissionsIndividualSpec
 
     Scenario("Submission of a user as an Individual with no relief option") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -208,7 +209,7 @@ class S1SubmissionsIndividualSpec
 
     Scenario("Submission of a user as an Individual with other securities type") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -241,7 +242,7 @@ class S1SubmissionsIndividualSpec
 
     Scenario("Submission of a user as an Individual with other securities type for non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -269,6 +270,17 @@ class S1SubmissionsIndividualSpec
       Then("User verifies check your answers for details entered")
       CheckYourAnswersPage.verifyDues()
       SubmissionConfirmationPage.verifyDues()
+    }
+
+    Scenario("Submission of a user as an Individual - Transfer details") {
+      Given("User enters login using the Authority Wizard page")
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierTransferSingleValue)
+
+      When("User navigates to All Submissions")
+      SubmissionsDashboardPage.ClickOnAllRecentSubmissions()
+      SubmissionsRecentPage.ClickOnRecentSubmissions()
+      SubmissionsViewPage.ClickOnView()
+      Thread.sleep(50000)
     }
   }
 }
