@@ -21,7 +21,7 @@ import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionConfirmationPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage}
 import uk.gov.hmrc.ui.pages.Single.SecuritiesTypePage.{No, Yes}
 import uk.gov.hmrc.ui.pages.Single.TaxRatePage.{HalfRate, OneAndHalfRate}
 import uk.gov.hmrc.ui.pages.Single.*
@@ -42,7 +42,7 @@ class S3SubmissionsAgentSpec
   Feature("STC Agent Journeys") {
     Scenario("Submission of a user as an Agent", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -82,7 +82,7 @@ class S3SubmissionsAgentSpec
       "Submission of a user as an Agent - Add buyer's & seller's address by manually entering UK address"
     ) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -120,7 +120,7 @@ class S3SubmissionsAgentSpec
 
     Scenario("Submission of a user as an Agent - Edit and update buyer's & seller's address to non UK address") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -156,7 +156,7 @@ class S3SubmissionsAgentSpec
 
     Scenario("Submission of a user as an Agent with non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -194,7 +194,7 @@ class S3SubmissionsAgentSpec
 
     Scenario("Submission of a user as an Agent with no relief option") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -231,7 +231,7 @@ class S3SubmissionsAgentSpec
 
     Scenario("Submission of a user as an Agent with other securities type") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -271,7 +271,7 @@ class S3SubmissionsAgentSpec
 
     Scenario("Submission of a user as an Agent with other securities type for non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()

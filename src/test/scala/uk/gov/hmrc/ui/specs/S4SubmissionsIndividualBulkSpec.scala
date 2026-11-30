@@ -23,10 +23,10 @@ import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
 import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard}
-import uk.gov.hmrc.ui.pages.Single.{CheckYourAnswersPage, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
-import uk.gov.hmrc.ui.util.TestDataConstants.affinityIndividual
+import uk.gov.hmrc.ui.util.TestDataConstants.{affinityIndividual, enrolmentsIdentifierValue}
 
 class S4SubmissionsIndividualBulkSpec
     extends AnyFeatureSpec
@@ -42,7 +42,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - one valid row", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -60,7 +60,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - less than 25 errors or fewer") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -78,7 +78,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - more than 25 errors") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -96,7 +96,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - wrong file format", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -114,7 +114,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Empty File") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -132,7 +132,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Empty Row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -150,7 +150,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Password protected file", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -168,7 +168,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Error Template file") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -186,7 +186,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Too Many rows") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()

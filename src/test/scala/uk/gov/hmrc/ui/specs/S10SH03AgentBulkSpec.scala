@@ -23,12 +23,12 @@ import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
 import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionsDashboardPage, SubmissionsDraftsPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.{NotProvided, UKSocietas}
 import uk.gov.hmrc.ui.pages.Sh03.{BeforeYouStart, CompanyDetails, RolePurchasingCompany, YouCannotSubmitThisForm}
-import uk.gov.hmrc.ui.pages.Single.{CheckYourAnswersPage, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
-import uk.gov.hmrc.ui.util.TestDataConstants.{CannotSubmitForm, affinityAgent, sh03}
+import uk.gov.hmrc.ui.util.TestDataConstants.{CannotSubmitForm, affinityAgent, enrolmentsIdentifierValue, sh03}
 
 class S10SH03AgentBulkSpec
     extends AnyFeatureSpec
@@ -42,9 +42,9 @@ class S10SH03AgentBulkSpec
 
   Feature("STC Bulk SH03 Agent Journeys") {
 
-    Scenario("Bulk SH03 of a user as an Agent - one valid row", Smoke) {
+    Scenario("Bulk SH03 of a user as an Agent - one valid row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -66,7 +66,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - UKSocietas") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -88,7 +88,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - Not Provided") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -110,7 +110,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - less than 25 errors or fewer") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -131,7 +131,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - more than 25 errors") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -152,7 +152,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - wrong file format", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -173,7 +173,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - Empty File") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -194,7 +194,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - Empty Row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -215,7 +215,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - Password protected file", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -236,7 +236,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - Error Template file") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -257,7 +257,7 @@ class S10SH03AgentBulkSpec
 
     Scenario("Bulk SH03 of a user as an Agent - Too Many rows") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -274,6 +274,20 @@ class S10SH03AgentBulkSpec
 
       Then("User verifies check your answers for details entered")
       BulkErrorRowsPage.verifyError()
+    }
+
+    Scenario("Bulk SH03 of a user as an Agent draft- one valid row", Smoke) {
+      Given("User enters login using the Authority Wizard page")
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+
+      When("User navigates to Submissions start page")
+      SubmissionsDashboardPage.createNewSh03()
+      BeforeYouStart.clickOnContinue()
+      AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
+      AddAReference.enterValue()
+      CompanyDetails.enterValuesAndClickSaveAndReturnToDashboard(CompanyDetails.Yes, false)
+      SubmissionsDashboardPage.ClickOnDrafts()
+      SubmissionsDraftsPage.viewDrafts()
     }
   }
 }

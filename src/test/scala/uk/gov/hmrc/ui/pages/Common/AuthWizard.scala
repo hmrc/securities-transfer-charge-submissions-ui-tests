@@ -37,24 +37,23 @@ object AuthWizard extends BasePage {
   val enrolmentKey: By              = By.id("enrolment[0].name")
   val identifierName: By            = By.id("input-0-0-name")
   val identifierValue: By           = By.id("input-0-0-value")
-  val identifierniniValue: By       = By.id("nino")
-  val identifiergivennameValue: By  = By.id("itmp.givenName")
-  val identifierfamilynameValue: By = By.id("itmp.familyName")
+  val identifierNinoValue: By       = By.id("nino")
+  val identifierGivenNameValue: By  = By.id("itmp.givenName")
+  val identifierFamilyNameValue: By = By.id("itmp.familyName")
 
   val btnSubmit: By = By.id("submit")
 
-  def loginAs(userType: String): Unit = {
+  def loginAs(userType: String, idValue: String): Unit = {
     AuthWizard.navigateToPage(url + Urls.SUBMISSION)
     driver.findElement(affinityGroup).sendKeys(userType)
-    if (userType == affinityIndividual)
-      {
-        driver.findElement(identifierniniValue).sendKeys(enrolmentsIdentifierNinoValue)
-        driver.findElement(identifiergivennameValue).sendKeys(enrolmentsIdentifierGivenNameValue)
-        driver.findElement(identifierfamilynameValue).sendKeys(enrolmentsIdentifierFamilyNameValue)
-      }
-      driver.findElement(enrolmentKey).sendKeys(enrolmentsEnrolmentKey)
-      driver.findElement(identifierName).sendKeys(enrolmentsIdentifierName)
-      driver.findElement(identifierValue).sendKeys(enrolmentsIdentifierValue)
+    if (userType == affinityIndividual) {
+      driver.findElement(identifierNinoValue).sendKeys(enrolmentsIdentifierNinoValue)
+      driver.findElement(identifierGivenNameValue).sendKeys(enrolmentsIdentifierGivenNameValue)
+      driver.findElement(identifierFamilyNameValue).sendKeys(enrolmentsIdentifierFamilyNameValue)
+    }
+    driver.findElement(enrolmentKey).sendKeys(enrolmentsEnrolmentKey)
+    driver.findElement(identifierName).sendKeys(enrolmentsIdentifierName)
+    driver.findElement(identifierValue).sendKeys(idValue)
     click(btnSubmit)
   }
 }

@@ -30,16 +30,19 @@ object TestDataConstants {
   final val sh03: String = "SH03"
 
   // -- Enrolment
-  final val enrolmentsEnrolmentKey: String              = "HMRC-STC-ORG"
-  final val enrolmentsIdentifierName: String            = "STCID"
-  final val enrolmentsIdentifierValue: String           = "XASTC0000000009"
-  final val enrolmentsIdentifierNinoValue: String       = "AB123456C"
-  final val enrolmentsIdentifierGivenNameValue: String  = "TEST GIVEN NAME"
-  final val enrolmentsIdentifierFamilyNameValue: String = "TEST FAMILY NAME "
+  final val enrolmentsEnrolmentKey: String                  = "HMRC-STC-ORG"
+  final val enrolmentsIdentifierName: String                = "STCID"
+  final val enrolmentsIdentifierValue: String               = "XASTC0000000009"
+  final val enrolmentsIdentifierTransferSingleValue: String = "XASTC0000000018"
+  final val enrolmentsIdentifierTransferBulkValue: String   = "XASTC0000000013"
+  final val enrolmentsIdentifierNinoValue: String           = "AB123456C"
+  final val enrolmentsIdentifierGivenNameValue: String      = "TEST GIVEN NAME"
+  final val enrolmentsIdentifierFamilyNameValue: String     = "TEST FAMILY NAME "
 
   // ==== Test data
   // -- Common
   final val serviceName: String                 = " - Tell us about a security transfer - GOV.UK"
+  final val serviceName1: String                = " - Report and pay for a securities transfer - GOV.UK"
   final val buyDate: String                     = "01"
   final val buyMonth: String                    = "01"
   final val BuyYear: String                     = "2026"

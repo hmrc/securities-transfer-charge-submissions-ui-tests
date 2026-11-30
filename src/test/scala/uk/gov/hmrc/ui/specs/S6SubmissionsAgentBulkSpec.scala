@@ -23,10 +23,10 @@ import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
 import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard}
-import uk.gov.hmrc.ui.pages.Single.{CheckYourAnswersPage, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
-import uk.gov.hmrc.ui.util.TestDataConstants.affinityAgent
+import uk.gov.hmrc.ui.util.TestDataConstants.{affinityAgent, enrolmentsIdentifierValue}
 
 class S6SubmissionsAgentBulkSpec
     extends AnyFeatureSpec
@@ -42,7 +42,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - one valid row", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -61,7 +61,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - less than 25 errors or fewer") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -79,7 +79,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - more than 25 errors") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -97,7 +97,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - wrong file format", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -115,7 +115,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Empty File") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -133,7 +133,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Empty Row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -151,7 +151,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Password protected file", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -169,7 +169,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Error Template file") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -187,7 +187,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Too Many rows") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent)
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
