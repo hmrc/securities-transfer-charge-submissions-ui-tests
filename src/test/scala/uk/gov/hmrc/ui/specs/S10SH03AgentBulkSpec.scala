@@ -42,7 +42,7 @@ class S10SH03AgentBulkSpec
 
   Feature("STC Bulk SH03 Agent Journeys") {
 
-    Scenario("Bulk SH03 of a user as an Agent - one valid row") {
+    Scenario("Bulk SH03 of a user as an Agent - one valid row", Smoke) {
       Given("User enters login using the Authority Wizard page")
       AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
@@ -276,7 +276,7 @@ class S10SH03AgentBulkSpec
       BulkErrorRowsPage.verifyError()
     }
 
-    Scenario("Bulk SH03 of a user as an Agent draft- one valid row", Smoke) {
+    Scenario("Bulk SH03 of a user as an Agent draft- one valid row") {
       Given("User enters login using the Authority Wizard page")
       AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
