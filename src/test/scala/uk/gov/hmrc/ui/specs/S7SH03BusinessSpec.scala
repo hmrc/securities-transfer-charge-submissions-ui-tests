@@ -20,10 +20,10 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Common.*
+import uk.gov.hmrc.ui.pages.Sh03.*
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.*
 import uk.gov.hmrc.ui.pages.Sh03.SharePurchase.ToPlaceIntoTreasury
-import uk.gov.hmrc.ui.pages.Sh03.*
 import uk.gov.hmrc.ui.pages.Single.*
 import uk.gov.hmrc.ui.tags.Smoke
 import uk.gov.hmrc.ui.util.TestDataConstants.*
@@ -274,8 +274,8 @@ class S7SH03BusinessSpec
     SubmissionsDashboardPage.createNewSh03()
     BeforeYouStart.clickOnContinue()
     AboutYourSecuritiesTransfersPage.selectOneOrMore()
-
+    CompanyDetails.enterValuesAndClickSaveAndReturnToDashboard()
     SubmissionsDashboardPage.ClickOnDrafts()
-    viewDrafts()
+    SubmissionsDraftsPage.viewDrafts()
   }
 }

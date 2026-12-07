@@ -274,7 +274,7 @@ class S8SH03AgentSpec
       YouCannotSubmitThisForm.verify(CannotSubmitForm)
     }
 
-    Scenario("Submission of a user as an Agent draft", Smoke) {
+    Scenario("Submission of a user as an Agent draft") {
       Given("User enters login using the Authority Wizard page")
       AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 

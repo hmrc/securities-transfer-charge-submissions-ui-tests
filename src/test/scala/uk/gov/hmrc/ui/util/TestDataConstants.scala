@@ -61,7 +61,7 @@ object TestDataConstants {
   final val utr: String                         = "1234567890"
   final val utrRS: String                       = "5432167812"
   final val postcodeSL: String                  = "AA1 1AA"
-  final val CRRelief: String                    = "Charities Relief"
+  final val CRRelief: String                    = "Transfers to Charities etc exemption"
   final val IRRelief: String                    = "Intermediary Relief"
   final val validCRN: String                    = "SN898989"
 
