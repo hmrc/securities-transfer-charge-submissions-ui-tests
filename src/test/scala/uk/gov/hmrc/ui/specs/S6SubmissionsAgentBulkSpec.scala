@@ -24,6 +24,7 @@ import uk.gov.hmrc.ui.pages.Bulk.*
 import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
 import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Sh03.BeforeYouStart
 import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
 import uk.gov.hmrc.ui.util.TestDataConstants.{affinityAgent, enrolmentsIdentifierValue}
@@ -46,6 +47,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
