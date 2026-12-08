@@ -25,7 +25,9 @@ object BeforeYouStart extends BasePage {
 
   // placeholder yet to finalize the title
   val pageTitles: Seq[String] = Seq(
-    "Before you start - Share buyback (SH03)" + serviceName
+    "Before you start - Share buyback (SH03)" + serviceName,
+    "Before you start" + serviceName,
+    "Before you start - Tell us about a securities transfer - Securities Transfers Charge - GOV.UK"
   )
 
   def clickOnContinue(): Unit = {
