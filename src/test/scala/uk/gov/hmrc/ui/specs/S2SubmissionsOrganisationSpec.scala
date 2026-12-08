@@ -47,6 +47,7 @@ class S2SubmissionsOrganisationSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 
