@@ -88,6 +88,7 @@ class S3SubmissionsAgentSpec
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       AddAReference.enterValue()
 
@@ -126,6 +127,7 @@ class S3SubmissionsAgentSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       AddAReference.enterValue()
 
@@ -162,6 +164,7 @@ class S3SubmissionsAgentSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       AddAReference.enterValue()
 
@@ -200,6 +203,7 @@ class S3SubmissionsAgentSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       AddAReference.enterValue()
 
@@ -237,6 +241,7 @@ class S3SubmissionsAgentSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       AddAReference.enterValue()
 
@@ -277,6 +282,7 @@ class S3SubmissionsAgentSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       AddAReference.enterValue()
 

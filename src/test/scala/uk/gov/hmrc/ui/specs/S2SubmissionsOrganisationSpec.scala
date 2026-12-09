@@ -81,6 +81,7 @@ class S2SubmissionsOrganisationSpec
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.clickEnterTheAddressManually()
       AddressCountryPage.enterCountry(ukCountry)
@@ -116,6 +117,7 @@ class S2SubmissionsOrganisationSpec
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.clickEnterTheAddressManually()
       AddressCountryPage.enterCountry(nonUkCountry)
@@ -149,6 +151,7 @@ class S2SubmissionsOrganisationSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 
@@ -180,6 +183,7 @@ class S2SubmissionsOrganisationSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 
@@ -210,6 +214,7 @@ class S2SubmissionsOrganisationSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 
