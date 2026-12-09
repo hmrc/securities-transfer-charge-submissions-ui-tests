@@ -85,6 +85,7 @@ class S1SubmissionsIndividualSpec
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.clickEnterTheAddressManually()
       AddressCountryPage.enterCountry(ukCountry)
@@ -120,6 +121,7 @@ class S1SubmissionsIndividualSpec
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.clickEnterTheAddressManually()
       AddressCountryPage.enterCountry(nonUkCountry)
@@ -153,6 +155,7 @@ class S1SubmissionsIndividualSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 
@@ -184,6 +187,7 @@ class S1SubmissionsIndividualSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 
@@ -214,6 +218,7 @@ class S1SubmissionsIndividualSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 
@@ -247,6 +252,7 @@ class S1SubmissionsIndividualSpec
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       ConfirmAddressPage.confirm()
 

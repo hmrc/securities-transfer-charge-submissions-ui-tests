@@ -67,6 +67,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
@@ -85,6 +86,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
@@ -103,6 +105,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
@@ -121,6 +124,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
@@ -139,6 +143,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
@@ -157,6 +162,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
@@ -175,6 +181,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
@@ -193,6 +200,7 @@ class S6SubmissionsAgentBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
