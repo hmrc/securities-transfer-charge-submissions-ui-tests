@@ -17,24 +17,21 @@
 package uk.gov.hmrc.ui.pages.Common
 
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.util.TestDataConstants.serviceName1
+import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 
-object SubmissionsRecentPage extends BasePage {
+object BeforeYouStart extends BasePage {
 
-  override def pageUrl: String = "/securities-transfer-charge/submissions#recent-submissions"
+  override def pageUrl: String = "/securities-transfer-charge/sh03/agent/before-you-start"
 
   // placeholder yet to finalize the title
   val pageTitles: Seq[String] = Seq(
-    "Submissions" + serviceName1
+    "Before you start - Share buyback (SH03)" + serviceName,
+    "Before you start" + serviceName,
+    "Before you start - Tell us about a securities transfer - Securities Transfers Charge - GOV.UK"
   )
 
-  def verifyDues(): Unit = {
+  def clickOnContinue(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     continue()
-  }
-
-  def ClickOnRecentSubmissions(): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
-    viewRecentSubmissions()
   }
 }

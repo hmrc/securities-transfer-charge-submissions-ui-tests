@@ -21,8 +21,7 @@ import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage}
-import uk.gov.hmrc.ui.pages.Sh03.BeforeYouStart
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Single.SecuritiesTypePage.{No, Yes}
 import uk.gov.hmrc.ui.pages.Single.TaxRatePage.{HalfRate, OneAndHalfRate}
 import uk.gov.hmrc.ui.pages.Single.*
@@ -273,6 +272,25 @@ class S2SubmissionsOrganisationSpec
       Then("User verifies check your answers for details entered")
       CheckYourAnswersPage.verifyDues()
       SubmissionConfirmationPage.verifyDues()
+    }
+
+    Scenario("Submission of a user as an Organisation view and delete draft") {
+      Given("User enters login using the Authority Wizard page")
+      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+
+      When("User navigates to Submissions start page - Buyer's details")
+      SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
+      AboutYourSecuritiesTransfersPage.selectOneOrMore()
+      ConfirmAddressPage.confirm()
+
+      When("User enters seller's details")
+      SellersNamePage.enterNameAndReturnToDashboard(generateRandomString(10))
+      SubmissionsDashboardPage.ClickOnDrafts()
+      SubmissionsPage.clickViewDrafts()
+      DraftOfSubmissionPage.clickOnDeleteDraft()
+      AreYouSureDeleteDraftPage.clickOnYes()
+      SubmissionsPage.validateDeleteBannerMessage()
     }
   }
 }

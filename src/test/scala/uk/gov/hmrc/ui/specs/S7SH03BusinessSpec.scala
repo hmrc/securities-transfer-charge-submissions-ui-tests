@@ -276,6 +276,9 @@ class S7SH03BusinessSpec
     AboutYourSecuritiesTransfersPage.selectOneOrMore()
     CompanyDetails.enterValuesAndClickSaveAndReturnToDashboard()
     SubmissionsDashboardPage.ClickOnDrafts()
-    SubmissionsDraftsPage.viewDrafts()
+    SubmissionsPage.viewDrafts()
+    DraftOfSubmissionPage.clickOnDeleteDraft()
+    AreYouSureDeleteDraftPage.clickOnYes()
+    SubmissionsPage.validateDeleteBannerMessage()
   }
 }

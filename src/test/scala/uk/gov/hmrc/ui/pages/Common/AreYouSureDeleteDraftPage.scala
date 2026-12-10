@@ -14,23 +14,21 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages.Sh03
+package uk.gov.hmrc.ui.pages.Common
 
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
+import uk.gov.hmrc.ui.util.TestDataConstants.serviceName1
 
-object BeforeYouStart extends BasePage {
+object AreYouSureDeleteDraftPage extends BasePage {
 
-  override def pageUrl: String = "/securities-transfer-charge/sh03/agent/before-you-start"
+  override def pageUrl: String = "/securities-transfer-charge/draft-submission/STC-*/delete-draft"
 
   // placeholder yet to finalize the title
   val pageTitles: Seq[String] = Seq(
-    "Before you start - Share buyback (SH03)" + serviceName,
-    "Before you start" + serviceName,
-    "Before you start - Tell us about a securities transfer - Securities Transfers Charge - GOV.UK"
+    "Are you sure you want to delete this draft?" + serviceName1
   )
 
-  def clickOnContinue(): Unit = {
+  def clickOnYes(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     continue()
   }

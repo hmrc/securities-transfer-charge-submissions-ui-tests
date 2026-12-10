@@ -17,19 +17,17 @@
 package uk.gov.hmrc.ui.pages.Common
 
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.util.TestDataConstants.serviceName1
 
-object SubmissionsDraftsPage extends BasePage {
+object DraftOfSubmissionPage extends BasePage {
 
-  override def pageUrl: String = "/securities-transfer-charge/submissions#drafts"
+  override def pageUrl: String = "/securities-transfer-charge/draft-submission/STC-*"
 
-  // placeholder yet to finalize the title
-  val pageTitles: Seq[String] = Seq(
-    "Submissions" + serviceName1
-  )
+  // Regex: the submission reference (e.g. STC-000012919) changes per run
+  val pageTitlePattern: String =
+    """Draft of submission STC-\d+ - Report and pay for a securities transfer - GOV\.UK"""
 
-  def verifyDues(): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
-    continue()
+  def clickOnDeleteDraft(): Unit = {
+    verifyPageTitleMatches(pageTitlePattern)
+    deleteDraft()
   }
 }

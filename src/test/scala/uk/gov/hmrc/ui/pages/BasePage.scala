@@ -197,6 +197,9 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
   def saveAndReturnToDashboard(): Unit =
     click(By.cssSelector(Locators.btnReturn))
 
+  def deleteDraft(): Unit =
+    click(By.cssSelector(Locators.btnReturn))
+
   def acceptAndContinue(): Unit =
     click(By.cssSelector(Locators.btnContinue))
 

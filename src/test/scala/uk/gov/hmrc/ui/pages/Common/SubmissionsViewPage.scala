@@ -17,7 +17,6 @@
 package uk.gov.hmrc.ui.pages.Common
 
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.util.TestDataConstants.serviceName1
 
 object SubmissionsViewPage extends BasePage {
 
