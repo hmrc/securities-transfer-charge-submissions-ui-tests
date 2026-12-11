@@ -33,4 +33,10 @@ object SellersNamePage extends BasePage {
     input(Locators.txtValue, sellerName)
     saveAndContinue()
   }
+
+  def enterNameAndReturnToDashboard(sellerName: String): Unit = {
+    verifyPageTitleIsOneOf(pageTitles)
+    input(Locators.txtValue, sellerName)
+    saveAndReturnToDashboard()
+  }
 }

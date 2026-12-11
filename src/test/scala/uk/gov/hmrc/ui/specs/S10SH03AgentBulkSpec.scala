@@ -23,9 +23,9 @@ import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
 import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionsDashboardPage, SubmissionsDraftsPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.{NotProvided, UKSocietas}
-import uk.gov.hmrc.ui.pages.Sh03.{BeforeYouStart, CompanyDetails, RolePurchasingCompany, YouCannotSubmitThisForm}
+import uk.gov.hmrc.ui.pages.Sh03.{CompanyDetails, RolePurchasingCompany, YouCannotSubmitThisForm}
 import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
 import uk.gov.hmrc.ui.util.TestDataConstants.{CannotSubmitForm, affinityAgent, enrolmentsIdentifierValue, sh03}
@@ -287,7 +287,10 @@ class S10SH03AgentBulkSpec
       AddAReference.enterValue()
       CompanyDetails.enterValuesAndClickSaveAndReturnToDashboard(CompanyDetails.Yes, false)
       SubmissionsDashboardPage.ClickOnDrafts()
-      SubmissionsDraftsPage.viewDrafts()
+      SubmissionsPage.viewDrafts()
+      DraftOfSubmissionPage.clickOnDeleteDraft()
+      AreYouSureDeleteDraftPage.clickOnYes()
+      SubmissionsPage.validateDeleteBannerMessage()
     }
   }
 }

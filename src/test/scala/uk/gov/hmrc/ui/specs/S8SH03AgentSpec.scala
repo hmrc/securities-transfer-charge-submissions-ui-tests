@@ -20,7 +20,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsDraftsPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.*
 import uk.gov.hmrc.ui.pages.Sh03.SharePurchase.ToPlaceIntoTreasury
 import uk.gov.hmrc.ui.pages.Sh03.*
@@ -39,7 +39,7 @@ class S8SH03AgentSpec
     with ScreenshotOnFailure {
 
   Feature("SH03 Agent Journeys") {
-    Scenario("Submission of a user as an Agent", Smoke) {
+    Scenario("Submission of a user as an Agent") {
       Given("User enters login using the Authority Wizard page")
       AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
@@ -274,7 +274,7 @@ class S8SH03AgentSpec
       YouCannotSubmitThisForm.verify(CannotSubmitForm)
     }
 
-    Scenario("Submission of a user as an Agent draft") {
+    Scenario("Submission of a user as an Agent draft", Smoke) {
       Given("User enters login using the Authority Wizard page")
       AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
 
@@ -284,7 +284,10 @@ class S8SH03AgentSpec
       AboutYourSecuritiesTransfersPage.selectOneOrMore()
       AddAReference.clickSaveAndReturnToDashboard()
       SubmissionsDashboardPage.ClickOnDrafts()
-      SubmissionsDraftsPage.viewDrafts()
+      SubmissionsPage.viewDrafts()
+      DraftOfSubmissionPage.clickOnDeleteDraft()
+      AreYouSureDeleteDraftPage.clickOnYes()
+      SubmissionsPage.validateDeleteBannerMessage()
     }
   }
 }

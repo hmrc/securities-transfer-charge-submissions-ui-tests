@@ -22,7 +22,6 @@ import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.Common.*
-import uk.gov.hmrc.ui.pages.Sh03.BeforeYouStart
 import uk.gov.hmrc.ui.pages.Single.*
 import uk.gov.hmrc.ui.pages.Single.SecuritiesTypePage.{No, Yes}
 import uk.gov.hmrc.ui.pages.Single.TaxRatePage.{HalfRate, OneAndHalfRate}
@@ -279,14 +278,23 @@ class S1SubmissionsIndividualSpec
       SubmissionConfirmationPage.verifyDues()
     }
 
-    Scenario("Submission of a user as an Individual - Transfer details") {
+    Scenario("Submission of a user as an Individual view and delete draft") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierTransferSingleValue)
+      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
 
-      When("User navigates to All Submissions")
-      SubmissionsDashboardPage.ClickOnAllRecentSubmissions()
-      SubmissionsRecentPage.ClickOnRecentSubmissions()
-      SubmissionsViewPage.ClickOnView()
+      When("User navigates to Submissions start page - Buyer's details")
+      SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
+      AboutYourSecuritiesTransfersPage.selectOneOrMore()
+      ConfirmAddressPage.confirm()
+
+      When("User enters seller's details")
+      SellersNamePage.enterNameAndReturnToDashboard(generateRandomString(10))
+      SubmissionsDashboardPage.ClickOnDrafts()
+      SubmissionsPage.clickViewDrafts()
+      DraftOfSubmissionPage.clickOnDeleteDraft()
+      AreYouSureDeleteDraftPage.clickOnYes()
+      SubmissionsPage.validateDeleteBannerMessage()
     }
   }
 }

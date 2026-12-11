@@ -21,8 +21,7 @@ import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, SubmissionConfirmationPage, SubmissionsDashboardPage}
-import uk.gov.hmrc.ui.pages.Sh03.BeforeYouStart
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Single.SecuritiesTypePage.{No, Yes}
 import uk.gov.hmrc.ui.pages.Single.TaxRatePage.{HalfRate, OneAndHalfRate}
 import uk.gov.hmrc.ui.pages.Single.*
@@ -314,6 +313,32 @@ class S3SubmissionsAgentSpec
       Then("User verifies check your answers for details entered")
       CheckYourAnswersPage.verifyDues()
       SubmissionConfirmationPage.verifyDues()
+    }
+
+    Scenario("Submission of a user as an Agent view and delete draft") {
+      Given("User enters login using the Authority Wizard page")
+      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+
+      When("User navigates to Submissions start page")
+      SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
+      BeforeYouStart.clickOnContinue()
+      AboutYourSecuritiesTransfersPage.selectOneOrMore()
+      AddAReference.enterValue()
+
+      When("User enters Buyers's details")
+      BuyersNamePage.enterName(generateRandomString(10))
+      AddressCountryPage.enterCountry(ukCountry)
+      FindAddressPage.enterPostCode(getUKPostCode)
+      SelectAddressPage.selectAddress()
+      ConfirmAddressPage.confirm()
+
+      When("User enters seller's details")
+      SellersNamePage.enterNameAndReturnToDashboard(generateRandomString(10))
+      SubmissionsDashboardPage.ClickOnDrafts()
+      SubmissionsPage.clickViewDrafts()
+      DraftOfSubmissionPage.clickOnDeleteDraft()
+      AreYouSureDeleteDraftPage.clickOnYes()
+      SubmissionsPage.validateDeleteBannerMessage()
     }
   }
 }
