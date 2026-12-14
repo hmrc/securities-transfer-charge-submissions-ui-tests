@@ -84,6 +84,7 @@ class S4SubmissionsIndividualBulkSpec
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
+      BeforeYouStart.clickOnContinue()
       AboutYourSecuritiesTransfersPage.selectOneOrMore(More)
       HowUseTemplateTransfersPage.selectContinue()
 
