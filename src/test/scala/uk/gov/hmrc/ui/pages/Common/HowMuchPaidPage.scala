@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages.Single
+package uk.gov.hmrc.ui.pages.Common
 
 import uk.gov.hmrc.ui.pages.BasePage
 import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage.consideration
@@ -29,7 +29,8 @@ object HowMuchPaidPage extends BasePage {
   val pageTitles: Seq[String] = Seq(
     "How much did you pay for these securities?" + serviceName,
     "How much did the business pay for these securities?" + serviceName,
-    "How much did the buyer pay for the securities? - Transfer details" + serviceName
+    "How much did the buyer pay for the securities? - Transfer details" + serviceName,
+    "How much did the buyer pay for the shares? - Share buyback (SH03)" + serviceName
   )
 
   def enterValues(): Unit = {

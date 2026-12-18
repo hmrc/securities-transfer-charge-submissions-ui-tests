@@ -28,9 +28,9 @@ object TotalMarketValuePage extends BasePage {
   // placeholder yet to finalize the title
   val pageTitles: Seq[String] = Seq(
     "What is the total market value of these securities?" + serviceName,
-    "What is the total market value of the securities?" + serviceName
+    "What is the total market value of the securities?" + serviceName,
+    "What is the market value of the shares? - Share buyback (SH03)" + serviceName
   )
-//    "What is the total market value of the shares? - Tell us about a security transfer - GOV.UK"
 
   def enterValues(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)

@@ -90,6 +90,7 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
     val txtCRN: By                   = By.ById("crn")
     val txtNumberOfShares: By        = By.ById("numberOfShares")
     val txtTypeOfShares: By          = By.ById("typeOfShares")
+    val txtNominalValue: By          = By.ById("nominalValue")
     val txtAmountPaid: By            = By.ById("amountPaid")
     val txtMarketValue: By           = By.ById("marketValue")
     val txtCompanyName: By           = By.ById("companyName")
