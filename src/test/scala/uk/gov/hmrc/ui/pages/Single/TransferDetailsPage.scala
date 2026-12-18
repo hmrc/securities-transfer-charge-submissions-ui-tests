@@ -31,12 +31,23 @@ object TransferDetailsPage extends BasePage {
     "What are the details of this share purchase? - Share buyback (SH03)" + serviceName
   )
 
-  def enterValues(connectedPersons: Boolean = true): Unit = {
+  def enterValues(connectedPersons: Boolean = true, withNominalValue: Boolean = false): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     input(Locators.txtNumberOfShares, randomIntFromOne(9))
     input(Locators.txtTypeOfShares, generateRandomString(9))
-    nominalValue = generateRandomAmount(9)
-    input(Locators.txtNominalValue, nominalValue.toString())
+
+    if (withNominalValue) {
+      nominalValue = generateRandomAmount(9)
+      input(Locators.txtNominalValue, nominalValue.toString)
+    } else {
+      consideration = generateRandomAmount(9)
+      input(Locators.txtAmountPaid, consideration.toString)
+      if (connectedPersons) {
+        marketValue = generateRandomAmount(9)
+        input(Locators.txtMarketValue, marketValue.toString)
+      }
+    }
+
     continue()
   }
 }
