@@ -20,7 +20,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, HowMuchPaidPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.*
 import uk.gov.hmrc.ui.pages.Sh03.SharePurchase.ToPlaceIntoTreasury
 import uk.gov.hmrc.ui.pages.Sh03.*
@@ -56,7 +56,9 @@ class S8SH03AgentSpec
       ConnectedPersonsPage.select(ConnectedPersonsPage.Yes)
       ApplyingForReliefPage.select(ApplyingForReliefPage.Yes)
       ReliefApplyingForPage.enterRelief(CRRelief)
-      TransferDetailsPage.enterValues()
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
+      TotalMarketValuePage.enterValues()
       MaximumAmountShares.enterMaxValue()
       MinimumAmountShares.enterMinValue()
       BuyDatePage.enterDate()
@@ -82,7 +84,9 @@ class S8SH03AgentSpec
       SharePurchase.select(ToPlaceIntoTreasury)
       ConnectedPersonsPage.select(ConnectedPersonsPage.Yes)
       ApplyingForReliefPage.select(ApplyingForReliefPage.No)
-      TransferDetailsPage.enterValues()
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
+      TotalMarketValuePage.enterValues()
       BuyDatePage.enterDate()
       RolePurchasingCompany.select(Secretary)
 
@@ -108,7 +112,8 @@ class S8SH03AgentSpec
       ConnectedPersonsPage.select(ConnectedPersonsPage.No)
       ApplyingForReliefPage.select(ApplyingForReliefPage.Yes)
       ReliefApplyingForPage.enterRelief(IRRelief)
-      TransferDetailsPage.enterValues(false)
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
       MaximumAmountShares.enterMaxValue()
       MinimumAmountShares.enterMinValue()
       BuyDatePage.enterDate()
@@ -134,7 +139,8 @@ class S8SH03AgentSpec
       SharePurchase.select(ToPlaceIntoTreasury)
       ConnectedPersonsPage.select(ConnectedPersonsPage.No)
       ApplyingForReliefPage.select(ApplyingForReliefPage.No)
-      TransferDetailsPage.enterValues(false)
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
       BuyDatePage.enterDate()
       RolePurchasingCompany.select(Administrator)
 
@@ -160,7 +166,9 @@ class S8SH03AgentSpec
       ConnectedPersonsPage.select(ConnectedPersonsPage.Yes)
       ApplyingForReliefPage.select(ApplyingForReliefPage.Yes)
       ReliefApplyingForPage.enterRelief(CRRelief)
-      TransferDetailsPage.enterValues()
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
+      TotalMarketValuePage.enterValues()
       MaximumAmountShares.enterMaxValue()
       MinimumAmountShares.enterMinValue()
       BuyDatePage.enterDate()
@@ -186,7 +194,9 @@ class S8SH03AgentSpec
       SharePurchase.select(ToPlaceIntoTreasury)
       ConnectedPersonsPage.select(ConnectedPersonsPage.Yes)
       ApplyingForReliefPage.select(ApplyingForReliefPage.No)
-      TransferDetailsPage.enterValues()
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
+      TotalMarketValuePage.enterValues()
       BuyDatePage.enterDate()
       RolePurchasingCompany.select(ReceiverManager)
 
@@ -212,7 +222,8 @@ class S8SH03AgentSpec
       ConnectedPersonsPage.select(ConnectedPersonsPage.No)
       ApplyingForReliefPage.select(ApplyingForReliefPage.Yes)
       ReliefApplyingForPage.enterRelief(IRRelief)
-      TransferDetailsPage.enterValues(false)
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
       MaximumAmountShares.enterMaxValue()
       MinimumAmountShares.enterMinValue()
       BuyDatePage.enterDate()
@@ -238,7 +249,8 @@ class S8SH03AgentSpec
       SharePurchase.select(ToPlaceIntoTreasury)
       ConnectedPersonsPage.select(ConnectedPersonsPage.No)
       ApplyingForReliefPage.select(ApplyingForReliefPage.No)
-      TransferDetailsPage.enterValues(false)
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
       BuyDatePage.enterDate()
       RolePurchasingCompany.select(UKSocietas)
 
@@ -264,7 +276,9 @@ class S8SH03AgentSpec
       ConnectedPersonsPage.select(ConnectedPersonsPage.Yes)
       ApplyingForReliefPage.select(ApplyingForReliefPage.Yes)
       ReliefApplyingForPage.enterRelief(CRRelief)
-      TransferDetailsPage.enterValues()
+      TransferDetailsPage.enterValues(withNominalValue = true)
+      HowMuchPaidPage.enterValues()
+      TotalMarketValuePage.enterValues()
       MaximumAmountShares.enterMaxValue()
       MinimumAmountShares.enterMinValue()
       BuyDatePage.enterDate()

@@ -49,6 +49,7 @@ object CheckYourAnswersPage extends BasePage {
 
   var consideration: BigDecimal         = BigDecimal(0)
   var marketValue: BigDecimal           = BigDecimal(0)
+  var nominalValue: BigDecimal          = BigDecimal(0)
   var taxRate: Double                   = 0.005
   var reliefMultiplier: Double          = 1
   var expectedPaymentDueDate: LocalDate = _
@@ -56,12 +57,14 @@ object CheckYourAnswersPage extends BasePage {
   def setTestData(
     considerationBD: BigDecimal = 0.00,
     marketValueBD: BigDecimal = 0.00,
+    nominalValueBD: BigDecimal = 0.00,
     taxRateD: Double = 0.005,
     reliefMultD: Double = 1.0,
     expectedPaymentDateOpt: Option[LocalDate] = None
   ): Unit = {
     consideration = considerationBD
     marketValue = marketValueBD
+    nominalValue = nominalValueBD
     taxRate = taxRateD
     reliefMultiplier = reliefMultD
     expectedPaymentDateOpt.foreach(d => expectedPaymentDueDate = d)
