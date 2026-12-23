@@ -16,35 +16,23 @@
 
 package uk.gov.hmrc.ui.specs
 
-import org.scalatest.featurespec.AnyFeatureSpec
-import org.scalatest.verbs.ShouldVerb
-import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
-import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
-import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
+import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.FileName
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, SubmissionsDashboardPage, SubmissionsPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AreYouSureDeleteDraftPage, BeforeYouStart, DraftOfSubmissionPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.{NotProvided, UKSocietas}
 import uk.gov.hmrc.ui.pages.Sh03.{CompanyDetails, RolePurchasingCompany, YouCannotSubmitThisForm}
 import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
-import uk.gov.hmrc.ui.util.TestDataConstants.{CannotSubmitForm, affinityOrganisation, enrolmentsIdentifierValue, sh03}
+import uk.gov.hmrc.ui.util.TestDataConstants.{CannotSubmitForm, affinityOrganisation, sh03}
 
-class S09SH03BusinessBulkSpec
-    extends AnyFeatureSpec
-    with BaseSpec
-    with GivenWhenThen
-    with ShouldVerb
-    with BeforeAndAfterAll
-    with BeforeAndAfterEach
-    with Browser
-    with ScreenshotOnFailure {
+class S9SH03BusinessBulkSpec extends BaseSpec {
 
   Feature("STC Bulk SH03 Business Journeys") {
 
     Scenario("Bulk SH03 of a user as an Organisation - one valid row", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -54,9 +42,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.Filled, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.Filled, sh03)
       RolePurchasingCompany.select()
 
       Then("User verifies check your answers for details entered")
@@ -65,7 +51,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Organisation - UKSocietas") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -75,9 +61,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.Filled, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.Filled, sh03)
       RolePurchasingCompany.select(UKSocietas)
 
       Then("User verifies check your answers for details entered")
@@ -86,7 +70,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Organisation - Not Provided") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -96,9 +80,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.Filled, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.Filled, sh03)
       RolePurchasingCompany.select(NotProvided)
 
       Then("User verifies check your answers for details entered")
@@ -107,7 +89,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - less than 25 errors or fewer") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -117,9 +99,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.ErrorList, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.ErrorList, sh03)
 
       Then("User verifies check your answers for details entered")
       BulkErrorPage.verifyErrors()
@@ -127,7 +107,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - more than 25 errors") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -137,9 +117,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.ManyErrors, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.ManyErrors, sh03)
 
       Then("User verifies check your answers for details entered")
 //      BulkErrorListPage.verifyErrors()
@@ -147,7 +125,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - wrong file format", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -157,9 +135,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.Formatting, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.Formatting, sh03)
 
       Then("User verifies check your answers for details entered")
       BulkErrorTypePage.verifyError()
@@ -167,7 +143,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Empty File") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -177,9 +153,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.Empty, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.Empty, sh03)
 
       Then("User verifies check your answers for details entered")
       BulkErrorEmptyPage.verifyError()
@@ -187,7 +161,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Empty Row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -197,9 +171,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.EmptyRow, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.EmptyRow, sh03)
 
       Then("User verifies check your answers for details entered")
       BulkErrorEmptyPage.verifyError()
@@ -207,7 +179,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Password protected file", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -217,9 +189,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.PasswordProtected, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.PasswordProtected, sh03)
 
       Then("User verifies check your answers for details entered")
       BulkErrorPasswordPage.verifyError()
@@ -227,7 +197,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Error Template file") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -237,9 +207,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.Template, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.Template, sh03)
 
       Then("User verifies check your answers for details entered")
       BulkErrorTemplatePage.verifyError()
@@ -247,7 +215,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Business - Too Many rows") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -257,9 +225,7 @@ class S09SH03BusinessBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityOrganisation, FileName.MoreThanMaxRows, sh03)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityOrganisation, FileName.MoreThanMaxRows, sh03)
 
       Then("User verifies check your answers for details entered")
       BulkErrorRowsPage.verifyError()
@@ -267,7 +233,7 @@ class S09SH03BusinessBulkSpec
 
     Scenario("Bulk SH03 of a user as an Organisation draft - one valid row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSh03()

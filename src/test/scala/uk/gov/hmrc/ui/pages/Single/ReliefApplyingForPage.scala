@@ -38,8 +38,5 @@ object ReliefApplyingForPage extends BasePage {
     input(Locators.dropDownRelief, relief)
     reliefMultiplier = 0
     continue()
-    // additional continue is to select and continue to next page
-    // check on other browsers
-//    continue()
   }
 }

@@ -31,15 +31,18 @@ object AddAReference extends BasePage {
   )
 
   def enterValue(): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
-    input(Locators.txtValue, generateRandomString(10))
+    fillIn()
     continue()
   }
 
   def clickSaveAndReturnToDashboard(): Unit = {
+    fillIn()
+    saveAndReturnToDashboard()
+  }
+
+  private def fillIn(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     input(Locators.txtValue, generateRandomString(10))
-    saveAndReturnToDashboard()
   }
 
 }

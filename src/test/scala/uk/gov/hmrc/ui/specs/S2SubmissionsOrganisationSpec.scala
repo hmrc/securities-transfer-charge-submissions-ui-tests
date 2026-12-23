@@ -16,12 +16,7 @@
 
 package uk.gov.hmrc.ui.specs
 
-import org.scalatest.featurespec.AnyFeatureSpec
-import org.scalatest.verbs.ShouldVerb
-import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
-import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, HowMuchPaidPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AreYouSureDeleteDraftPage, BeforeYouStart, DraftOfSubmissionPage, HowMuchPaidPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Single.SecuritiesTypePage.{No, Yes}
 import uk.gov.hmrc.ui.pages.Single.TaxRatePage.{HalfRate, OneAndHalfRate}
 import uk.gov.hmrc.ui.pages.Single.*
@@ -29,20 +24,12 @@ import uk.gov.hmrc.ui.tags.Smoke
 import uk.gov.hmrc.ui.util.TestDataConstants.*
 import uk.gov.hmrc.ui.util.TestDataGenerator.{generateRandomString, getUKPostCode}
 
-class S2SubmissionsOrganisationSpec
-    extends AnyFeatureSpec
-    with BaseSpec
-    with GivenWhenThen
-    with ShouldVerb
-    with BeforeAndAfterAll
-    with BeforeAndAfterEach
-    with Browser
-    with ScreenshotOnFailure {
+class S2SubmissionsOrganisationSpec extends BaseSpec {
 
   Feature("STC Organisation Journeys") {
     Scenario("Submission of a user as an Organisation", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -76,7 +63,7 @@ class S2SubmissionsOrganisationSpec
       "Submission of a user as an Organisation - Edit and update buyer's & seller's address to another UK address"
     ) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -112,7 +99,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation - Edit and update buyer's & seller's address to non UK address") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Edit Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -146,7 +133,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -178,7 +165,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with no relief option") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -209,7 +196,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with other securities type") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -243,7 +230,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation with other securities type for non connected persons") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -276,7 +263,7 @@ class S2SubmissionsOrganisationSpec
 
     Scenario("Submission of a user as an Organisation view and delete draft") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityOrganisation, enrolmentsIdentifierValue)
+      login(affinityOrganisation)
 
       When("User navigates to Submissions start page - Buyer's details")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()

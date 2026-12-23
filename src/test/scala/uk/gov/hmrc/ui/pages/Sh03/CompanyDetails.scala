@@ -17,7 +17,6 @@
 package uk.gov.hmrc.ui.pages.Sh03
 
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.Common.AddAReference.{input, saveAndReturnToDashboard}
 import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 import uk.gov.hmrc.ui.util.TestDataGenerator.generateRandomString
 
@@ -42,20 +41,19 @@ object CompanyDetails extends BasePage {
   )
 
   def enterValues(option: ConfirmationOption = Yes, check: Boolean = true): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
-    input(Locators.txtCompanyName, generateRandomString(10))
-    input(Locators.txtCompanyRegistrationNumber, generateRandomString(8))
-    if (check)
-      radioButton(option.selector)
+    fillIn(option, check)
     saveAndContinue()
   }
 
   def enterValuesAndClickSaveAndReturnToDashboard(option: ConfirmationOption = Yes, check: Boolean = true): Unit = {
+    fillIn(option, check)
+    saveAndReturnToDashboard()
+  }
+
+  private def fillIn(option: ConfirmationOption, check: Boolean): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     input(Locators.txtCompanyName, generateRandomString(10))
     input(Locators.txtCompanyRegistrationNumber, generateRandomString(8))
-    if (check)
-      radioButton(option.selector)
-    saveAndReturnToDashboard()
+    if (check) radioButton(option.selector)
   }
 }

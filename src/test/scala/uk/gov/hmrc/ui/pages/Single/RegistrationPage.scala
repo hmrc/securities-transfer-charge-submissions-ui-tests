@@ -23,10 +23,10 @@ object RegistrationPage extends BasePage {
 
   override def pageUrl: String = "register-securities-transfer-charge/register"
 
-  val pageTitles: Seq[String]   = Seq(
+  val pageTitles: Seq[String] = Seq(
     "Register to tell us about a securities transfer" + serviceName
   )
-//  "Register to tell us about a securities transfer" + serviceName
+
   def startRegistration(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     continue()

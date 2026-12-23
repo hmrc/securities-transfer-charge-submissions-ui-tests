@@ -20,7 +20,11 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.{BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
+import uk.gov.hmrc.ui.pages.Bulk.{UploadFileTransfersPage, WeAreCheckingYourFilePage}
+import uk.gov.hmrc.ui.pages.Common.AuthWizard
+import uk.gov.hmrc.ui.util.TestDataConstants.{enrolmentsIdentifierValue, stf}
 
+/** Common base for every journey spec: a fresh browser per scenario, screenshots on failure, Given/When/Then. */
 trait BaseSpec
     extends AnyFeatureSpec
     with GivenWhenThen
@@ -35,4 +39,14 @@ trait BaseSpec
   override def afterEach(): Unit =
     quitBrowser()
 
+  /** Signs in through auth-login-stub with the standard STC enrolment. */
+  protected def login(affinityGroup: String): Unit =
+    AuthWizard.loginAs(affinityGroup, enrolmentsIdentifierValue)
+
+  /** Chooses a bulk-upload file, uploads it and waits for the "checking your file" page. */
+  protected def uploadBulkFile(affinityGroup: String, fileName: String, prefix: String = stf): Unit = {
+    UploadFileTransfersPage.chooseFile(affinityGroup, fileName, prefix)
+    UploadFileTransfersPage.selectUpload()
+    WeAreCheckingYourFilePage.verify()
+  }
 }

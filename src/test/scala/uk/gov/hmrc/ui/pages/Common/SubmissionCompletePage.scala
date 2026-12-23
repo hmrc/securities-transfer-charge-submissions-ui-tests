@@ -18,7 +18,6 @@ package uk.gov.hmrc.ui.pages.Common
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage.verifyPageTitleIsOneOf
 import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 
 object SubmissionCompletePage extends BasePage {

@@ -19,9 +19,6 @@ package uk.gov.hmrc.ui.pages
 import com.typesafe.scalalogging.LazyLogging
 import org.openqa.selenium.support.ui.{ExpectedConditions, FluentWait, Wait, WebDriverWait}
 import org.openqa.selenium.{By, JavascriptExecutor, TimeoutException, WebDriver, WebElement}
-import org.scalatest.concurrent.Eventually
-import org.scalatest.matchers.must.Matchers
-import org.scalatest.time.{Millis, Span}
 import uk.gov.hmrc.selenium.component.PageObject
 import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.conf.TestConfiguration
@@ -30,7 +27,7 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 import java.time.Duration
 import scala.jdk.CollectionConverters._
 
-trait BasePage extends PageObject with Eventually with Matchers with LazyLogging with BrowserDriver {
+trait BasePage extends PageObject with LazyLogging with BrowserDriver {
 
   /** Implicit wait */
   implicit def w: WebDriverWait = new WebDriverWait(driver, Duration.ofSeconds(30))
@@ -47,20 +44,14 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
     val btnContinueStfOrgAndAgent    = "(//a[normalize-space()='securities transfer (STF)'])[1]"
     val btnContinueSho3              = "//a[normalize-space()='share buyback (SH03)']"
     val btnReturn                    = ".govuk-button.govuk-button--secondary"
-    val btnSaveAndReturn             = "button[name='save-and-return-button']"
     val btnUpload                    = "button[type='submit'].govuk-button"
     val lnkBack                      = "Back"
     val lnkBackToFileUpload          = "Back to file upload"
     val btnSubmit                    = ".govuk-button"
     val lnkHeader                    = ".govuk-header__link.govuk-header__service-name"
-    val rdoYes                       = "#value_0"
-    val rdoNo                        = "#value_1"
-    val txtFileName                  = ".govuk-body"
-    val txtBannerTitle               = "#govuk-notification-banner-title"
     val lnkRemoveFile                = "dd[class='govuk-summary-list__actions'] a[class='govuk-link']"
     val lnkViewDraftSubmissions      = "a[href='/securities-transfer-charge/submissions#drafts']"
     val lnkFirstViewDraftSubmissions = "a[href*='/securities-transfer-charge/draft-submission/']"
-    val lnkViewRecentSubmissions1    = "a[href='/securities-transfer-charge/submissions#recent-submissions']"
     val lnkAllRecentSubmissions      = "a[href='/securities-transfer-charge/recent-submissions']"
     val lnkViewSubmissionDetails     = "a[href*='/securities-transfer-charge/submission-details/']"
     val txtValue: By                 = By.ById("value")
@@ -70,22 +61,12 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
     val dropDownCountry: By          = By.ById("countryCode")
     val dropDownRelief: By           = By.ById("reliefs")
     val rdoFirstAddress: By          = By.cssSelector("label[for='addressId']")
-    val txtEmailAddress: By          = By.cssSelector("#value")
-    val txtContactNumber: By         = By.cssSelector("#value")
-    val cbxConfirm                   = "#value_0"
     val txtHeader: By                = By.xpath("//h1")
     val lnkAddrManually              = By.ById("manualAddress")
     val lnkEditAddr                  = By.ById("editAddressLink")
     val txtPostCode: By              = By.ById("postcode")
-    val txtSaPostCode: By            = By.ById("saPostcode")
     val txtAddress1: By              = By.ById("line1")
-    val txtTown: By                  = By.ById("town")
-    val txtAddressPostCode           = By.ById("postcode")
-    val txtCompanyRegNumber          = By.ById("companyNumber")
     val txtCompanyRegistrationNumber = By.ById("companyRegistrationNumber")
-    val txtUtr                       = By.ById("utr")
-    val txtCtUtr                     = By.ById("ctutr")
-    val txtSaUtr                     = By.ById("sa-utr")
     val txtBusinessName: By          = By.ById("businessName")
     val txtCRN: By                   = By.ById("crn")
     val txtNumberOfShares: By        = By.ById("numberOfShares")
@@ -96,12 +77,10 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
     val txtCompanyName: By           = By.ById("companyName")
     val txtUKSOrgan: By              = By.ById("uksOrgan")
     val banner                       = ".govuk-notification-banner"
-    val successBanner: By            = By.cssSelector("h1.govuk-panel__title")
     val signOut                      = "Sign out"
   }
 
   def pageUrl: String
-//  def pageTitle: String
 
   private def describeSelector(selector: By): String = selector match {
     case by: By.ByCssSelector => s"cssSelector '${by.toString}'"
@@ -216,46 +195,35 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
   def selectAllRecentSubmissions(): Unit =
     click(By.cssSelector(Locators.lnkAllRecentSubmissions))
 
-  def viewDrafts(): Unit =
-    w.until[WebElement](driver =>
-      driver
-        .findElements(By.cssSelector(Locators.lnkFirstViewDraftSubmissions))
-        .asScala
-        .find(_.isDisplayed)
-        .orNull
-    ).click()
+  def viewDrafts(): Unit = clickFirstVisible(Locators.lnkFirstViewDraftSubmissions)
 
-  def viewRecentSubmissions(): Unit =
-    w.until[WebElement](driver =>
-      driver
-        .findElements(By.cssSelector(Locators.lnkViewSubmissionDetails))
-        .asScala
-        .find(_.isDisplayed)
-        .orNull
-    ).click()
+  def viewRecentSubmissions(): Unit = clickFirstVisible(Locators.lnkViewSubmissionDetails)
 
-  def viewTransfer(): Unit =
-    w.until[WebElement](driver =>
-      driver
-        .findElements(By.cssSelector(Locators.lnkViewSubmissionDetails))
-        .asScala
-        .find(_.isDisplayed)
-        .orNull
-    ).click()
+  def viewTransfer(): Unit = clickFirstVisible(Locators.lnkViewSubmissionDetails)
 
+  /** Waits for the first visible element matching `css` and clicks it. */
+  private def clickFirstVisible(css: String): Unit =
+    w.until[WebElement](driver => driver.findElements(By.cssSelector(css)).asScala.find(_.isDisplayed).orNull).click()
+
+  /** The GOV.UK file input is hidden behind a styled button, so un-hide it before sending the path. */
   def uploadFile(filePath: String): Unit = {
-    val js = driver.asInstanceOf[JavascriptExecutor]
-    js.executeScript(
-      "document.querySelector('#file-input-input').removeAttribute('hidden');" +
-        "document.querySelector('#file-input-input').removeAttribute('aria-hidden');" +
-        "document.querySelector('#file-input-input').style.display='block';"
-    )
-    driver.findElement(By.cssSelector(Locators.fileInput)).sendKeys(filePath)
+    val fileInput = driver.findElement(By.cssSelector(Locators.fileInput))
+    driver
+      .asInstanceOf[JavascriptExecutor]
+      .executeScript(
+        "arguments[0].removeAttribute('hidden');" +
+          "arguments[0].removeAttribute('aria-hidden');" +
+          "arguments[0].style.display='block';",
+        fileInput
+      )
+    fileInput.sendKeys(filePath)
   }
-  def clickUploadButton(): Unit          =
+
+  def clickUploadButton(): Unit =
     click(By.cssSelector(Locators.btnUpload))
-  def clickSignOutLink(): Unit           =
-    click(By.ByLinkText(Locators.signOut))
+
+  def clickSignOutLink(): Unit =
+    click(By.linkText(Locators.signOut))
 
   /** Navigation methods */
   def navigateToPage(url: String): Unit = driver.navigate().to(url)
@@ -263,7 +231,6 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
   def navigateBackToPage(): Unit        = driver.navigate().back()
 
   /** Page validation methods */
-//  def isCurrentPage: Boolean         = pageTitle.startsWith(getPageTitle)
   def isCurrentUrl: Boolean          = getCurrentUrlInBrowser.contains(pageUrl)
   def getCurrentUrlInBrowser: String = driver.getCurrentUrl
   def getPageTitle: String           = driver.getTitle
@@ -282,27 +249,20 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
   private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
     .withTimeout(Duration.ofSeconds(30))
     .pollingEvery(Duration.ofMillis(500))
-    .ignoring(classOf[NoSuchElementException])
+    .ignoring(classOf[org.openqa.selenium.NoSuchElementException])
 
   /** Radio button interaction */
-  def radioButton(optionalValue: String): Unit = {
-    val element: WebElement    = driver.findElement(By.cssSelector(optionalValue))
-    val ex: JavascriptExecutor = driver.asInstanceOf[JavascriptExecutor]
-    ex.executeScript("arguments[0].click()", element)
-    eventually(timeout(Span(200, Millis))) {}
+  def radioButton(selector: String): Unit =
+    jsClick(driver.findElement(By.cssSelector(selector)))
+
+  /** Checkbox interaction: only clicks when the current state differs from the wanted one. */
+  def checkbox(selector: String, shouldSelect: Boolean): Unit = {
+    val element = driver.findElement(By.cssSelector(selector))
+    if (element.isSelected != shouldSelect) jsClick(element)
   }
 
-  /** Checkbox interaction */
-  def checkbox(optionalValue: String, shouldSelect: Boolean): Unit = {
-    val element: WebElement    = driver.findElement(By.cssSelector(optionalValue))
-    val ex: JavascriptExecutor = driver.asInstanceOf[JavascriptExecutor]
-    val isChecked: Boolean     = element.isSelected
-    if (shouldSelect && !isChecked) {
-      ex.executeScript("arguments[0].click()", element)
-    } else if (!shouldSelect && isChecked) {
-      ex.executeScript("arguments[0].click()", element)
-    }
-  }
+  private def jsClick(element: WebElement): Unit =
+    driver.asInstanceOf[JavascriptExecutor].executeScript("arguments[0].click()", element)
 
   def clickLinkById(linkId: String): Unit =
     try {
@@ -322,11 +282,8 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
   def verifyPageTitleMatches(expectedPattern: String): Unit = {
     logger.info(s"Expected page title pattern: $expectedPattern")
 
-    val wait = new WebDriverWait(driver, Duration.ofSeconds(20))
-
-    wait.until { driver =>
-      expectedPattern.r.matches(driver.getTitle)
-    }
+    val titleRegex = expectedPattern.r
+    new WebDriverWait(driver, Duration.ofSeconds(20)).until(driver => titleRegex.matches(driver.getTitle))
 
     logger.info(s"Actual page title is: ${driver.getTitle}")
   }
@@ -342,13 +299,12 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
     }
 
   def verifyPageHeader(expectedHeader: String): Unit = {
-    waitForVisibilityOfElement(Locators.txtHeader)
-    val actualHeader = driver.findElement(Locators.txtHeader).getText
+    val actualHeader = waitForVisibilityOfElement(Locators.txtHeader).getText
     assert(
       actualHeader == expectedHeader,
       s"Page header mismatch! Expected: $expectedHeader, Actual: $actualHeader"
     )
-    logger.info("Actual page header is: " + driver.findElement(Locators.txtHeader).getText)
+    logger.info(s"Actual page header is: $actualHeader")
   }
 
   def waitForElementToBeClickable(selector: By): WebElement =

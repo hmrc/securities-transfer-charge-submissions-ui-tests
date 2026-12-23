@@ -17,9 +17,6 @@
 package uk.gov.hmrc.ui.pages.Sh03
 
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.Sh03.CompanyDetails.{ConfirmationOption, Yes}
-import uk.gov.hmrc.ui.pages.Sh03.MaximumAmountShares.saveAndContinue
-import uk.gov.hmrc.ui.pages.Single.ReliefApplyingForPage.input
 import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 
 object CompanyNumber extends BasePage {
@@ -31,7 +28,7 @@ object CompanyNumber extends BasePage {
     "What is the company registration number (CRN)? - Share buyback (SH03)" + serviceName
   )
 
-  def enterCrnNumber(option: ConfirmationOption = Yes): Unit = {
+  def enterCrnNumber(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     input(Locators.txtCompanyRegistrationNumber, "12345678")
     saveAndContinue()

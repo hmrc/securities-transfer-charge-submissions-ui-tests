@@ -15,6 +15,7 @@
  */
 
 package uk.gov.hmrc.ui.pages.Single
+
 import uk.gov.hmrc.ui.pages.BasePage
 import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 

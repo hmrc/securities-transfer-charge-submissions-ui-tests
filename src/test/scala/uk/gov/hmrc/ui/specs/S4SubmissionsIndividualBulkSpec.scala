@@ -16,33 +16,21 @@
 
 package uk.gov.hmrc.ui.specs
 
-import org.scalatest.featurespec.AnyFeatureSpec
-import org.scalatest.verbs.ShouldVerb
-import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
-import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
-import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
+import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.FileName
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AuthWizard, BeforeYouStart, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, BeforeYouStart, SubmissionsDashboardPage}
 import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
-import uk.gov.hmrc.ui.util.TestDataConstants.{affinityIndividual, enrolmentsIdentifierValue}
+import uk.gov.hmrc.ui.util.TestDataConstants.affinityIndividual
 
-class S4SubmissionsIndividualBulkSpec
-    extends AnyFeatureSpec
-    with BaseSpec
-    with GivenWhenThen
-    with ShouldVerb
-    with BeforeAndAfterAll
-    with BeforeAndAfterEach
-    with Browser
-    with ScreenshotOnFailure {
+class S4SubmissionsIndividualBulkSpec extends BaseSpec {
 
   Feature("STC Bulk Submission Individual Journeys") {
 
     Scenario("Bulk submission of a user as an Individual - one valid row", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -51,9 +39,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.Filled)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.Filled)
 
       Then("User verifies check your answers for details entered")
       CheckYourAnswersPage.verifyBulkDues("£75.00", "31 January 2026")
@@ -61,7 +47,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - less than 25 errors or fewer") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -70,9 +56,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.ErrorList)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.ErrorList)
 
       Then("User verifies check your answers for details entered")
       BulkErrorPage.verifyErrors()
@@ -80,7 +64,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - more than 25 errors") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -89,9 +73,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.ManyErrors)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.ManyErrors)
 
       Then("User verifies check your answers for details entered")
       BulkErrorListPage.verifyErrors()
@@ -99,7 +81,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - wrong file format", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -108,9 +90,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.Formatting)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.Formatting)
 
       Then("User verifies check your answers for details entered")
       BulkErrorTypePage.verifyError()
@@ -118,7 +98,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Empty File") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -127,9 +107,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.Empty)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.Empty)
 
       Then("User verifies check your answers for details entered")
       BulkErrorEmptyPage.verifyError()
@@ -137,7 +115,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Empty Row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -146,9 +124,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.EmptyRow)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.EmptyRow)
 
       Then("User verifies check your answers for details entered")
       BulkErrorEmptyPage.verifyError()
@@ -156,7 +132,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Password protected file", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -165,9 +141,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.PasswordProtected)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.PasswordProtected)
 
       Then("User verifies check your answers for details entered")
       BulkErrorPasswordPage.verifyError()
@@ -175,7 +149,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Error Template file") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -184,9 +158,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.Template)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.Template)
 
       Then("User verifies check your answers for details entered")
       BulkErrorTemplatePage.verifyError()
@@ -194,7 +166,7 @@ class S4SubmissionsIndividualBulkSpec
 
     Scenario("Bulk submission of a user as an Individual - Too Many rows") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityIndividual, enrolmentsIdentifierValue)
+      login(affinityIndividual)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionInd()
@@ -203,9 +175,7 @@ class S4SubmissionsIndividualBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityIndividual, FileName.MoreThanMaxRows)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityIndividual, FileName.MoreThanMaxRows)
 
       Then("User verifies check your answers for details entered")
       BulkErrorRowsPage.verifyError()

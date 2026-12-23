@@ -17,7 +17,6 @@
 package uk.gov.hmrc.ui.pages.Single
 
 import org.openqa.selenium.By
-import org.openqa.selenium.support.ui.ExpectedConditions
 import uk.gov.hmrc.ui.pages.BasePage
 import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 
@@ -70,85 +69,62 @@ object CheckYourAnswersPage extends BasePage {
     expectedPaymentDateOpt.foreach(d => expectedPaymentDueDate = d)
   }
 
-  def readTaxDueText(): String = {
-    val el   = driver.findElement(By.cssSelector("h2.govuk-heading-m"))
-    val text = el.getText.trim
-    logger.info(s"Tax due raw text: $text")
-    text
-  }
-
   def readTaxDueAmount(): BigDecimal = {
-
-    val element = w.until(
-      ExpectedConditions.visibilityOfElementLocated(
-        By.xpath("//h2[contains(normalize-space(.), 'Tax due:')]")
-      )
-    )
-    val text    = element.getText
+    val text = waitForVisibilityOfElement(By.xpath("//h2[contains(normalize-space(.), 'Tax due:')]")).getText
     logger.info(s"Tax due raw text: $text")
     parseCurrency(text)
   }
 
   def readPaymentDueText(): String = {
-    val el   = driver.findElement(By.xpath("//p[contains(., 'Payment due by')]/strong"))
-    val text = el.getText.trim
+    val text = driver.findElement(By.xpath("//p[contains(., 'Payment due by')]/strong")).getText.trim
     logger.info(s"Payment due raw text: $text")
     text
   }
 
-  def readPaymentDueDate(): LocalDate = {
-    val text = readPaymentDueText()
-    LocalDate.parse(text, dateFormatter)
-  }
+  def readPaymentDueDate(): LocalDate = LocalDate.parse(readPaymentDueText(), dateFormatter)
 
-  def readPaymentDueDateStr: String = readPaymentDueDate().toString
-
+  /** Tax due = higher of consideration / market value x tax rate x relief multiplier, to 2dp. */
   def verifyTaxDue(): Unit = {
-    val actualTaxDue   = readTaxDueAmount()
-    logger.info(s"Actual tax due: $actualTaxDue")
-    logger.info(s"Consideration: $consideration")
-    logger.info(s"Market value: $marketValue")
-    logger.info(s"Tax rate: $taxRate")
-    logger.info(s"Relief multiplier: $reliefMultiplier")
-    val taxableValue   = if (consideration > marketValue) consideration else marketValue
+    logger.info(s"Consideration: $consideration, Market value: $marketValue")
+    logger.info(s"Tax rate: $taxRate, Relief multiplier: $reliefMultiplier")
     val expectedTaxDue =
-      (taxableValue * taxRate * reliefMultiplier).setScale(2, BigDecimal.RoundingMode.HALF_UP)
-    logger.info(s"Expected tax due: $expectedTaxDue")
-    assert(actualTaxDue == expectedTaxDue, s"Expected tax due amount not found")
+      (consideration.max(marketValue) * taxRate * reliefMultiplier).setScale(2, BigDecimal.RoundingMode.HALF_UP)
+    verifyBulkTaxDue(expectedTaxDue)
   }
 
   def verifyBulkTaxDue(expectedTaxDue: BigDecimal): Unit = {
     val actualTaxDue = readTaxDueAmount()
     logger.info(s"Actual tax due: $actualTaxDue")
     logger.info(s"Expected tax due: $expectedTaxDue")
-    assert(actualTaxDue == expectedTaxDue, s"Expected tax due amount not found")
+    assert(actualTaxDue == expectedTaxDue, s"Expected tax due $expectedTaxDue but found $actualTaxDue")
   }
 
-  def verifyPaymentDue(): Unit = {
-    val actualPaymentDueDate = readPaymentDueDate()
-    logger.info(s"Actual payment due date: $actualPaymentDueDate")
-    logger.info(s"Expected payment due date: $expectedPaymentDueDate")
-    assert(actualPaymentDueDate == expectedPaymentDueDate, s"Expected payment due date not found")
-  }
+  def verifyPaymentDue(): Unit =
+    verifyBulkPaymentDue(expectedPaymentDueDate)
 
   def verifyBulkPaymentDue(expectedPaymentDueDate: LocalDate): Unit = {
     val actualPaymentDueDate = readPaymentDueDate()
     logger.info(s"Actual payment due date: $actualPaymentDueDate")
     logger.info(s"Expected payment due date: $expectedPaymentDueDate")
-    assert(actualPaymentDueDate == expectedPaymentDueDate, s"Expected payment due date not found")
+    assert(
+      actualPaymentDueDate == expectedPaymentDueDate,
+      s"Expected payment due date $expectedPaymentDueDate but found $actualPaymentDueDate"
+    )
   }
 
-  def verifyDues(): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
+  def verifyDues(): Unit = verifyAndContinue {
     verifyTaxDue()
     verifyPaymentDue()
-    continue()
   }
 
-  def verifyBulkDues(taxDue: String, paymentDueDate: String): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
+  def verifyBulkDues(taxDue: String, paymentDueDate: String): Unit = verifyAndContinue {
     verifyBulkTaxDue(parseCurrency(taxDue))
     verifyBulkPaymentDue(LocalDate.parse(paymentDueDate, dateFormatter))
+  }
+
+  private def verifyAndContinue(checks: => Unit): Unit = {
+    verifyPageTitleIsOneOf(pageTitles)
+    checks
     continue()
   }
 }

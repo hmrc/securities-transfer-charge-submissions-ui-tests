@@ -16,11 +16,7 @@
 
 package uk.gov.hmrc.ui.specs
 
-import org.scalatest.featurespec.AnyFeatureSpec
-import org.scalatest.verbs.ShouldVerb
-import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
-import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AreYouSureDeleteDraftPage, AuthWizard, BeforeYouStart, DraftOfSubmissionPage, HowMuchPaidPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AreYouSureDeleteDraftPage, BeforeYouStart, DraftOfSubmissionPage, HowMuchPaidPage, SubmissionConfirmationPage, SubmissionsDashboardPage, SubmissionsPage}
 import uk.gov.hmrc.ui.pages.Sh03.RolePurchasingCompany.*
 import uk.gov.hmrc.ui.pages.Sh03.SharePurchase.ToPlaceIntoTreasury
 import uk.gov.hmrc.ui.pages.Sh03.*
@@ -28,20 +24,12 @@ import uk.gov.hmrc.ui.pages.Single.*
 import uk.gov.hmrc.ui.tags.Smoke
 import uk.gov.hmrc.ui.util.TestDataConstants.*
 
-class S8SH03AgentSpec
-    extends AnyFeatureSpec
-    with BaseSpec
-    with GivenWhenThen
-    with ShouldVerb
-    with BeforeAndAfterAll
-    with BeforeAndAfterEach
-    with Browser
-    with ScreenshotOnFailure {
+class S8SH03AgentSpec extends BaseSpec {
 
   Feature("SH03 Agent Journeys") {
     Scenario("Submission of a user as an Agent") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -71,7 +59,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - No Treasury shares") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -97,7 +85,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - To place into treasury") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -126,7 +114,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - No PLC") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -151,7 +139,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - Receiver") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -181,7 +169,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - Receiver manager") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -207,7 +195,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - CIC Manager") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -236,7 +224,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - UKSocietas") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -261,7 +249,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent - Not Provided") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()
@@ -290,7 +278,7 @@ class S8SH03AgentSpec
 
     Scenario("Submission of a user as an Agent draft", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to SH03 start page")
       SubmissionsDashboardPage.createNewSh03()

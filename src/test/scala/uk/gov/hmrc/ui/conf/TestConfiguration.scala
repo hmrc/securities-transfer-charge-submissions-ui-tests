@@ -18,29 +18,38 @@ package uk.gov.hmrc.ui.conf
 
 import com.typesafe.config.{Config, ConfigFactory}
 
+/** Single source of truth for environment and URLs. Every value comes from application.conf; `-Denvironment=<env>`
+  * selects the block, and anything an environment block doesn't define falls back to `local`.
+  */
 object TestConfiguration {
-  val config: Config        = ConfigFactory.load()
-  val env: String           = config.getString("environment")
-  val defaultConfig: Config = config.getConfig("local")
-  val envConfig: Config     = config.getConfig(env).withFallback(defaultConfig)
 
-  def baseUrl(service: String): String =
-    env match {
-      case "local" => s"$environmentHost:${servicePort(service)}"
-      case _       => envConfig.getString("services.host")
-    }
+  val config: Config    = ConfigFactory.load()
+  val env: String       = config.getString("environment").toLowerCase
+  val isLocal: Boolean  = env == "local"
+  val envConfig: Config = config.getConfig(env).withFallback(config.getConfig("local"))
 
-  def url(service: String): String =
-    s"${baseUrl(service)}${serviceRoute(service)}"
-
-  def fullUrl(path: String): String =
-    s"${baseUrl("securities-transfer-charge-submissions")}$path"
+  val submissionsService: String   = "securities-transfer-charge-submissions"
+  val authLoginStubService: String = "auth-login-stub"
 
   def environmentHost: String = envConfig.getString("services.host")
 
-  def servicePort(serviceName: String): String = envConfig.getString(s"services.$serviceName.port")
+  def servicePort(service: String): String = envConfig.getString(s"services.$service.port")
 
-  def serviceRoute(serviceName: String): String = envConfig.getString(s"services.$serviceName.productionRoute")
+  def serviceRoute(service: String): String = envConfig.getString(s"services.$service.productionRoute")
 
-  def getConfigValue(url: String): String = envConfig.getString(url)
+  /** Host for a service: `host:port` locally, the shared environment host everywhere else. */
+  def baseUrl(service: String): String =
+    if (isLocal) s"$environmentHost:${servicePort(service)}" else environmentHost
+
+  /** Base URL plus the service's configured `productionRoute`. */
+  def url(service: String): String = s"${baseUrl(service)}${serviceRoute(service)}"
+
+  /** Absolute URL for a path on the submissions frontend, e.g. a page object's `pageUrl`. */
+  def fullUrl(path: String): String = s"${baseUrl(submissionsService)}$path"
+
+  /** auth-login-stub sign-in page that redirects to `continuePath` (absolute locally, relative elsewhere). */
+  def authLoginUrl(continuePath: String): String = {
+    val continueUrl = if (isLocal) fullUrl(continuePath) else continuePath
+    s"${url(authLoginStubService)}?continue=$continueUrl"
+  }
 }

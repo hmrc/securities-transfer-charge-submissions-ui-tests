@@ -18,8 +18,6 @@ package uk.gov.hmrc.ui.pages.Common
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.Common.SubmissionCompletePage.{assert, driver}
-import uk.gov.hmrc.ui.pages.Common.SubmissionsPage.{verifyPageTitleIsOneOf, viewRecentSubmissions}
 import uk.gov.hmrc.ui.util.TestDataConstants.serviceName1
 
 object SubmissionsPage extends BasePage {

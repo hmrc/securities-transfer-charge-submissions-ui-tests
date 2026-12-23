@@ -17,34 +17,25 @@
 package uk.gov.hmrc.ui.pages.Common
 
 import org.openqa.selenium.By
+import uk.gov.hmrc.ui.conf.TestConfiguration
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.Common.AuthWizard.click
 import uk.gov.hmrc.ui.util.TestDataConstants.*
-import uk.gov.hmrc.ui.util.{Env, TestDataConstants, Urls}
 
 object AuthWizard extends BasePage {
 
-  override def pageUrl: String = s"${Env.baseUrl}/auth-login-stub/gg-sign-in"
+  override def pageUrl: String = TestConfiguration.url(TestConfiguration.authLoginStubService)
 
-  val pageTitles: Seq[String] = Seq(
-    "auth login stub"
-  )
-
-  val url: String = s"${Env.baseUrl}"
-
-  val redirectUrl: By               = By.id("redirectionUrl")
-  val affinityGroup: By             = By.id("affinityGroupSelect")
-  val enrolmentKey: By              = By.id("enrolment[0].name")
-  val identifierName: By            = By.id("input-0-0-name")
-  val identifierValue: By           = By.id("input-0-0-value")
-  val identifierNinoValue: By       = By.id("nino")
-  val identifierGivenNameValue: By  = By.id("itmp.givenName")
-  val identifierFamilyNameValue: By = By.id("itmp.familyName")
-
-  val btnSubmit: By = By.id("submit")
+  private val affinityGroup: By             = By.id("affinityGroupSelect")
+  private val enrolmentKey: By              = By.id("enrolment[0].name")
+  private val identifierName: By            = By.id("input-0-0-name")
+  private val identifierValue: By           = By.id("input-0-0-value")
+  private val identifierNinoValue: By       = By.id("nino")
+  private val identifierGivenNameValue: By  = By.id("itmp.givenName")
+  private val identifierFamilyNameValue: By = By.id("itmp.familyName")
+  private val btnSubmit: By                 = By.id("submit")
 
   def loginAs(userType: String, idValue: String): Unit = {
-    AuthWizard.navigateToPage(url + Urls.SUBMISSION)
+    navigateToPage(TestConfiguration.authLoginUrl(SubmissionsDashboardPage.pageUrl))
     driver.findElement(affinityGroup).sendKeys(userType)
     if (userType == affinityIndividual) {
       driver.findElement(identifierNinoValue).sendKeys(enrolmentsIdentifierNinoValue)
