@@ -15,6 +15,7 @@
  */
 
 package uk.gov.hmrc.ui.pages.Single
+
 import uk.gov.hmrc.ui.pages.BasePage
 
 object AddressCountryPage extends BasePage {

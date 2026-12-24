@@ -16,7 +16,8 @@
 
 package uk.gov.hmrc.ui.util
 
-import uk.gov.hmrc.ui.util.TestDataConstants.*
+import uk.gov.hmrc.ui.conf.TestConfiguration
+import uk.gov.hmrc.ui.util.TestDataConstants.{ukPostCode, ukPostCodeQA}
 
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -25,10 +26,6 @@ import scala.util.Random
 object TestDataGenerator {
 
   private val random = new Random()
-
-  // Can return 0
-  def randomInt(maxExclusive: Int): String =
-    random.nextInt(maxExclusive).toString
 
   // Starts from 1
   def randomIntFromOne(maxInclusive: Int): String =
@@ -63,9 +60,7 @@ object TestDataGenerator {
     }
   }
 
-  private val env: String = Option(System.getProperty("environment")).map(_.toLowerCase).getOrElse("local")
-
-  def getUKPostCode: String = env match {
+  def getUKPostCode: String = TestConfiguration.env match {
     case "qa" | "staging" => ukPostCodeQA
     case _                => ukPostCode
   }
@@ -76,7 +71,7 @@ object TestDataGenerator {
 
     val daysBetween = ChronoUnit.DAYS.between(startDate, endDate)
 
-    val randomDate = startDate.plusDays(Random.nextLong(daysBetween + 1))
+    val randomDate = startDate.plusDays(random.nextLong(daysBetween + 1))
 
     val day   = randomDate.getDayOfMonth
     val month = randomDate.getMonthValue

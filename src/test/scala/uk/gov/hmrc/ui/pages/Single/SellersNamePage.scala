@@ -29,14 +29,17 @@ object SellersNamePage extends BasePage {
   )
 
   def enterName(sellerName: String): Unit = {
-    verifyPageTitleIsOneOf(pageTitles)
-    input(Locators.txtValue, sellerName)
+    fillIn(sellerName)
     saveAndContinue()
   }
 
   def enterNameAndReturnToDashboard(sellerName: String): Unit = {
+    fillIn(sellerName)
+    saveAndReturnToDashboard()
+  }
+
+  private def fillIn(sellerName: String): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
     input(Locators.txtValue, sellerName)
-    saveAndReturnToDashboard()
   }
 }

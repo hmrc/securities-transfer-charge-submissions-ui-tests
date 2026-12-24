@@ -20,10 +20,10 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object SubmissionsViewPage extends BasePage {
 
-  override def pageUrl: String = "https://www.qa.tax.service.gov.uk/securities-transfer-charge/submission-details/*"
+  override def pageUrl: String = "/securities-transfer-charge/submission-details/*"
 
   // placeholder yet to finalize the title
-  val pageTitlePattern =
+  val pageTitlePattern: String =
     """Submission STC-\d{9} - Report and pay for a securities transfer - GOV.UK"""
 
   def ClickOnView(): Unit = {

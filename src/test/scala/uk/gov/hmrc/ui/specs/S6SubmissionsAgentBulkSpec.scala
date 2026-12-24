@@ -16,33 +16,21 @@
 
 package uk.gov.hmrc.ui.specs
 
-import org.scalatest.featurespec.AnyFeatureSpec
-import org.scalatest.verbs.ShouldVerb
-import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
-import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.Bulk.*
-import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.*
+import uk.gov.hmrc.ui.pages.Bulk.UploadFileTransfersPage.FileName
 import uk.gov.hmrc.ui.pages.Common.AboutYourSecuritiesTransfersPage.More
-import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, AuthWizard, BeforeYouStart, SubmissionsDashboardPage}
+import uk.gov.hmrc.ui.pages.Common.{AboutYourSecuritiesTransfersPage, AddAReference, BeforeYouStart, SubmissionsDashboardPage}
 import uk.gov.hmrc.ui.pages.Single.CheckYourAnswersPage
 import uk.gov.hmrc.ui.tags.{QAOnly, Smoke}
-import uk.gov.hmrc.ui.util.TestDataConstants.{affinityAgent, enrolmentsIdentifierValue}
+import uk.gov.hmrc.ui.util.TestDataConstants.affinityAgent
 
-class S6SubmissionsAgentBulkSpec
-    extends AnyFeatureSpec
-    with BaseSpec
-    with GivenWhenThen
-    with ShouldVerb
-    with BeforeAndAfterAll
-    with BeforeAndAfterEach
-    with Browser
-    with ScreenshotOnFailure {
+class S6SubmissionsAgentBulkSpec extends BaseSpec {
 
   Feature("STC Bulk Submission Agent Journeys") {
 
     Scenario("Bulk submission of a user as an Agent - one valid row", Smoke) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -51,9 +39,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.Filled)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.Filled)
       AddAReference.enterValue()
 
       Then("User verifies check your answers for details entered")
@@ -62,7 +48,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - less than 25 errors or fewer") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -71,9 +57,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.ErrorList)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.ErrorList)
 
       Then("User verifies check your answers for details entered")
       BulkErrorPage.verifyErrors()
@@ -81,7 +65,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - more than 25 errors") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -90,9 +74,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.ManyErrors)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.ManyErrors)
 
       Then("User verifies check your answers for details entered")
       BulkErrorListPage.verifyErrors()
@@ -100,7 +82,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - wrong file format", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -109,9 +91,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.Formatting)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.Formatting)
 
       Then("User verifies check your answers for details entered")
       BulkErrorTypePage.verifyError()
@@ -119,7 +99,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Empty File") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -128,9 +108,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.Empty)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.Empty)
 
       Then("User verifies check your answers for details entered")
       BulkErrorEmptyPage.verifyError()
@@ -138,7 +116,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Empty Row") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -147,9 +125,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.EmptyRow)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.EmptyRow)
 
       Then("User verifies check your answers for details entered")
       BulkErrorEmptyPage.verifyError()
@@ -157,7 +133,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Password protected file", QAOnly) {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -166,9 +142,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.PasswordProtected)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.PasswordProtected)
 
       Then("User verifies check your answers for details entered")
       BulkErrorPasswordPage.verifyError()
@@ -176,7 +150,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Error Template file") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -185,9 +159,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.Template)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.Template)
 
       Then("User verifies check your answers for details entered")
       BulkErrorTemplatePage.verifyError()
@@ -195,7 +167,7 @@ class S6SubmissionsAgentBulkSpec
 
     Scenario("Bulk submission of a user as an Agent - Too Many rows") {
       Given("User enters login using the Authority Wizard page")
-      AuthWizard.loginAs(affinityAgent, enrolmentsIdentifierValue)
+      login(affinityAgent)
 
       When("User navigates to Submissions start page")
       SubmissionsDashboardPage.createNewSubmissionOrgAndAgent()
@@ -204,9 +176,7 @@ class S6SubmissionsAgentBulkSpec
       HowUseTemplateTransfersPage.selectContinue()
 
       And("User uploads a file")
-      UploadFileTransfersPage.chooseFile(affinityAgent, FileName.MoreThanMaxRows)
-      UploadFileTransfersPage.selectUpload()
-      WeAreCheckingYourFilePage.verify()
+      uploadBulkFile(affinityAgent, FileName.MoreThanMaxRows)
 
       Then("User verifies check your answers for details entered")
       BulkErrorRowsPage.verifyError()

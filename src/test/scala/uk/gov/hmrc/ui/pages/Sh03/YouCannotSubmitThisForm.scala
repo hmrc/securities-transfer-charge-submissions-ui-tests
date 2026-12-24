@@ -20,8 +20,6 @@ import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 
-import scala.runtime.stdLibPatches.Predef.assert
-
 object YouCannotSubmitThisForm extends BasePage {
 
   override def pageUrl: String = "/securities-transfer-charge/sh03/agent/cannot-submit-form"
