@@ -21,15 +21,16 @@ import uk.gov.hmrc.ui.util.TestDataConstants.serviceName
 
 object SubmissionConfirmationPage extends BasePage {
 
-  override def pageUrl: String = "/securities-transfer-charge/stf/submission-confirmation"
+  override def pageUrl: String = "/securities-transfer-charge/submission-confirmation"
 
   // placeholder yet to finalize the title
   val pageTitles: Seq[String] = Seq(
-    "Submission confirmation" + serviceName
+    "Submission confirmation - Securities transfer (STF)" + serviceName,
+    "Submission confirmation - Share buyback (SH03)" + serviceName
   )
 
   def verifyDues(): Unit = {
     verifyPageTitleIsOneOf(pageTitles)
-    continue()
+    continueToPayment()
   }
 }

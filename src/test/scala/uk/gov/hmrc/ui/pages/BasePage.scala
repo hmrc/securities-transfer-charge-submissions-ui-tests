@@ -40,6 +40,7 @@ trait BasePage extends PageObject with LazyLogging with BrowserDriver {
   object Locators {
     val fileInput                    = "#file-input-input"
     val btnContinue                  = ".govuk-button"
+    val btnContinueToPayment         = "continue-to-payment"
     val btnContinueStfInd            = "//a[normalize-space()='Tell us about a securities transfer (STF)']"
     val btnContinueStfOrgAndAgent    = "(//a[normalize-space()='securities transfer (STF)'])[1]"
     val btnContinueSho3              = "//a[normalize-space()='share buyback (SH03)']"
@@ -161,6 +162,9 @@ trait BasePage extends PageObject with LazyLogging with BrowserDriver {
 
   def continue(): Unit =
     click(By.cssSelector(Locators.btnContinue))
+
+  def continueToPayment(): Unit =
+    click(By.id(Locators.btnContinueToPayment))
 
   def continueStfInd(): Unit =
     click(By.xpath(Locators.btnContinueStfInd))
